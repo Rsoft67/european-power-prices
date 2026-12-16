@@ -1,0 +1,101 @@
+# European power prices
+
+A small data product on day-ahead electricity prices in five zones: Switzerland, France, Germany-Luxembourg,
+Northern Italy and Austria. It downloads the prices, checks them, builds tables in SQL, forecasts the next day for
+Switzerland and shows everything in a dashboard.
+
+173,376 hourly prices from January 2023 to 15 December 2026.
+
+![Dashboard](docs/dashboard.jpg)
+
+## Results
+
+Forecast of the 24 Swiss prices of the next day, January to 15 December 2026 (8,376 hours, average price 148 EUR/MWh):
+
+| Method | Mean absolute error | Root mean squared error |
+|---|---|---|
+| Same hour last week | 28.25 | 44.30 |
+| Same hour yesterday | 21.93 | 37.44 |
+| Usual reference (yesterday, or last week for Sat, Sun, Mon) | 21.57 | 35.32 |
+| LightGBM on price levels | 18.25 | 29.53 |
+| **LightGBM on distances to the weekly average** | **15.63** | **26.46** |
+
+In EUR/MWh. The last model makes 27.5% less error than the usual reference (95% interval: 22.9% to 32.1%, bootstrap
+by week). Full figures: [`reports/forecast_CH.json`](reports/forecast_CH.json).
+
+### What went wrong, and the fix
+
+The first model was chosen on 2025 and looked good, except in October 2026, where it was much worse than the simple
+reference (30.7 against 18.9). Prices were rising above every level seen before. A tree model averages values from its
+training data, so it cannot predict higher than what it has seen: on 29 October the real average was 305 EUR/MWh and
+the model said 213.
+
+The second model predicts the distance to the average of the last seven days instead of the price itself. October
+falls to 14.4. This idea came **after** looking at the 2026 results, so its 2026 score is a little optimistic. It is
+also better on 2025, which was not used to design it (9.95 against 10.24), but only new months can confirm it.
+
+## Data problems found in the source
+
+| Problem | What the pipeline does |
+|---|---|
+| Zones moved from 60-minute to 15-minute prices at different dates (1 October 2025 for four zones, 4 November 2026 for the Swiss series) | Hourly average, number of periods kept for each hour |
+| France has no price for 21 November 2026 | Warning. The day is left empty, not invented |
+| One Swiss hour on 30 November 2026 has one value instead of four | Warning |
+| Clock changes: days of 23 or 25 hours | Completeness is checked against the real length of each day |
+| The API limits the number of calls | Waits and retries; past years are downloaded once |
+
+Errors that make the data wrong (missing hour, impossible price, missing zone) stop the run before the forecast.
+
+## How it works
+
+```
+energy-charts API ─► raw JSON (one file per zone and year)
+                        │
+                        ▼
+              DuckDB: staging ─► hourly ─► daily indicators      sql/*.sql
+                        │
+                        ▼
+                 quality checks ──► stop if blocking
+                        │
+              ┌─────────┴─────────┐
+              ▼                   ▼
+      next-day forecast    Streamlit dashboard
+```
+
+**No look-ahead.** Prices for day D are fixed around noon on D-1. The forecast is meant for the morning of D-1, so it
+only uses prices up to the end of D-1. A test changes every price from day D onwards and verifies that the inputs do
+not move. The model is retrained each month on earlier days only.
+
+## Run it
+
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+python -m power_prices all      # about 2 minutes, most of it waiting for the API limit
+streamlit run app.py
+```
+
+With Docker:
+
+```bash
+docker build -t power-prices .
+docker run --rm -v power-data:/app/data power-prices python -m power_prices all
+docker run -p 8501:8501 -v power-data:/app/data power-prices
+```
+
+GitHub Actions runs the linter and 14 tests, builds the Docker image and checks that the container answers. Another
+workflow runs the whole pipeline on fresh data every Monday.
+
+## Limits
+
+- Only past prices are used. Weather, demand, gas prices and power plant outages would help, mostly on days with a
+  sudden change.
+- One zone is forecast. The command accepts `--zone`, but only Switzerland was studied; the holidays are those of Zurich.
+- The forecast is a single value, without a range of possible prices.
+
+## Sources and tools
+
+Prices: Bundesnetzagentur | SMARD.de through [energy-charts.info](https://energy-charts.info), licence CC BY 4.0.
+The data is downloaded by the code and is not stored in this repository.
+
+Personal project, written with the help of an AI coding assistant.
