@@ -1,0 +1,46 @@
+"""Command line: python -m power_prices [extract|build|check|forecast|all]"""
+
+import argparse
+import json
+import sys
+
+from . import extract, forecast, load, quality
+from .config import DATA
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(prog="power_prices")
+    ap.add_argument("step", choices=["extract", "build", "check", "forecast", "all"])
+    ap.add_argument("--zone", default="CH")
+    a = ap.parse_args()
+    every = a.step == "all"
+    if every or a.step == "extract":
+        print("downloaded:", ", ".join(extract.run()) or "nothing new")
+    if a.step == "extract":
+        return 0
+    DATA.mkdir(parents=True, exist_ok=True)
+    con = load.connect()
+    if every or a.step == "build":
+        load.build(con, load.read_raw())
+        print("hours loaded:", con.execute("select count(*) from fct_hourly").fetchone()[0])
+    if every or a.step in ("build", "check"):
+        failed = False
+        for c in quality.run(con):
+            status = "ok" if c.ok else ("FAILED" if c.blocking else "warning")
+            print(f"[{status}] {c.name}" + ("" if c.ok else f" ({len(c.rows)} rows)"))
+            if not c.ok:
+                print(c.rows.head(5).to_string(index=False))
+                failed |= c.blocking
+        if failed:
+            return 1  # bad data never reaches the forecast
+    if every or a.step == "forecast":
+        r = forecast.evaluate(con, a.zone)
+        print(json.dumps({k: r[k] for k in ("validation", "test", "metrics", "best_reference",
+                                            "gain_vs_best_reference_pct", "gain_95ci_pct",
+                                            "relative_gain_vs_best_reference_pct",
+                                            "relative_gain_vs_best_reference_95ci_pct")}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

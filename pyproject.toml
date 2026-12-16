@@ -1,0 +1,27 @@
+[project]
+name = "european-power-prices"
+version = "0.1.0"
+description = "Pipeline, quality checks, next-day forecast and dashboard for European power prices"
+requires-python = ">=3.12"
+dependencies = ["duckdb>=1.4", "pandas>=2.3", "requests>=2.32", "lightgbm>=4.6", "holidays>=0.80",
+                "streamlit>=1.50", "plotly>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.12"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["power_prices"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,0 +1,158 @@
+{
+  "zone": "CH",
+  "validation": {
+    "year": 2025,
+    "mae_by_setting": [
+      10.51,
+      10.37,
+      10.33,
+      10.24,
+      10.33,
+      10.32
+    ],
+    "chosen": {
+      "num_leaves": 31,
+      "learning_rate": 0.05,
+      "n_estimators": 500,
+      "min_data_in_leaf": 40
+    },
+    "mae_relative": 9.95
+  },
+  "test": {
+    "first_day": "2026-01-01",
+    "last_day": "2026-12-15",
+    "hours": 8376,
+    "mean_price": 148.18
+  },
+  "metrics": {
+    "yesterday": {
+      "mae": 21.93,
+      "rmse": 37.44
+    },
+    "last_week": {
+      "mae": 28.25,
+      "rmse": 44.3
+    },
+    "naive": {
+      "mae": 21.57,
+      "rmse": 35.32
+    },
+    "lightgbm": {
+      "mae": 18.25,
+      "rmse": 29.53
+    },
+    "lightgbm_relative": {
+      "mae": 15.63,
+      "rmse": 26.46
+    }
+  },
+  "best_reference": "naive",
+  "gain_vs_best_reference_pct": 15.4,
+  "gain_95ci_pct": [
+    5.8,
+    23.5
+  ],
+  "relative_gain_vs_best_reference_pct": 27.5,
+  "relative_gain_vs_best_reference_95ci_pct": [
+    22.9,
+    32.1
+  ],
+  "relative_gain_vs_lightgbm_pct": 14.4,
+  "relative_gain_95ci_pct": [
+    6.6,
+    22.6
+  ],
+  "mae_by_month": {
+    "2026-01": {
+      "yesterday": 10.39,
+      "last_week": 13.66,
+      "naive": 9.62,
+      "lightgbm": 7.31,
+      "lightgbm_relative": 7.87
+    },
+    "2026-02": {
+      "yesterday": 9.69,
+      "last_week": 11.97,
+      "naive": 8.18,
+      "lightgbm": 5.51,
+      "lightgbm_relative": 5.05
+    },
+    "2026-03": {
+      "yesterday": 17.16,
+      "last_week": 22.42,
+      "naive": 17.93,
+      "lightgbm": 14.71,
+      "lightgbm_relative": 13.74
+    },
+    "2026-04": {
+      "yesterday": 29.34,
+      "last_week": 43.69,
+      "naive": 35.05,
+      "lightgbm": 23.55,
+      "lightgbm_relative": 22.98
+    },
+    "2026-05": {
+      "yesterday": 24.62,
+      "last_week": 33.72,
+      "naive": 26.28,
+      "lightgbm": 19.37,
+      "lightgbm_relative": 20.0
+    },
+    "2026-06": {
+      "yesterday": 25.38,
+      "last_week": 29.2,
+      "naive": 25.37,
+      "lightgbm": 15.12,
+      "lightgbm_relative": 15.48
+    },
+    "2026-07": {
+      "yesterday": 22.02,
+      "last_week": 28.61,
+      "naive": 19.13,
+      "lightgbm": 16.34,
+      "lightgbm_relative": 15.44
+    },
+    "2026-08": {
+      "yesterday": 22.17,
+      "last_week": 23.61,
+      "naive": 18.0,
+      "lightgbm": 15.89,
+      "lightgbm_relative": 14.23
+    },
+    "2026-09": {
+      "yesterday": 28.57,
+      "last_week": 25.43,
+      "naive": 23.49,
+      "lightgbm": 19.98,
+      "lightgbm_relative": 18.79
+    },
+    "2026-10": {
+      "yesterday": 18.15,
+      "last_week": 25.08,
+      "naive": 18.89,
+      "lightgbm": 30.72,
+      "lightgbm_relative": 14.39
+    },
+    "2026-11": {
+      "yesterday": 24.53,
+      "last_week": 35.13,
+      "naive": 24.34,
+      "lightgbm": 21.35,
+      "lightgbm_relative": 16.81
+    },
+    "2026-12": {
+      "yesterday": 39.82,
+      "last_week": 63.91,
+      "naive": 43.09,
+      "lightgbm": 38.75,
+      "lightgbm_relative": 29.1
+    }
+  },
+  "worst_days": {
+    "2026-10-29": 91.7,
+    "2026-12-04": 89.4,
+    "2026-04-05": 73.9,
+    "2026-10-28": 70.4,
+    "2026-12-03": 67.7
+  }
+}
