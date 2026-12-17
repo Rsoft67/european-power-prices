@@ -1,5 +1,7 @@
 # European power prices
 
+[![tests](https://github.com/Rsoft67/european-power-prices/actions/workflows/ci.yml/badge.svg)](https://github.com/Rsoft67/european-power-prices/actions/workflows/ci.yml)
+
 A small data product on day-ahead electricity prices in five zones: Switzerland, France, Germany-Luxembourg,
 Northern Italy and Austria. It downloads the prices, checks them, builds tables in SQL, forecasts the next day for
 Switzerland and shows everything in a dashboard.
@@ -7,6 +9,14 @@ Switzerland and shows everything in a dashboard.
 173,376 hourly prices from January 2023 to 15 December 2026.
 
 ![Dashboard](docs/dashboard.jpg)
+
+**In short**
+
+- **Problem**: what will electricity cost tomorrow, hour by hour, and can the source data be trusted?
+- **Result**: 27.5% less forecast error than the usual reference on 2026 prices in Switzerland.
+- **Skills shown**: SQL pipeline (DuckDB), data quality checks that stop the run, time series forecasting (LightGBM),
+  Streamlit, Docker, 14 tests, automatic run every Monday with GitHub Actions.
+- **Weak point**: the final model was found after seeing the 2026 results, so its score is a little optimistic.
 
 ## Results
 
