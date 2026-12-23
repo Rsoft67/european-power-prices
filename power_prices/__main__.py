@@ -1,16 +1,16 @@
-"""Command line: python -m power_prices [extract|build|check|forecast|battery|all]"""
+"""Command line: python -m power_prices [extract|build|check|forecast|battery|zones|all]"""
 
 import argparse
 import json
 import sys
 
-from . import battery, extract, forecast, load, quality
+from . import battery, extract, forecast, load, quality, zones
 from .config import DATA
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(prog="power_prices")
-    ap.add_argument("step", choices=["extract", "build", "check", "forecast", "battery", "all"])
+    ap.add_argument("step", choices=["extract", "build", "check", "forecast", "battery", "zones", "all"])
     ap.add_argument("--zone", default="CH")
     a = ap.parse_args()
     every = a.step == "all"
@@ -41,6 +41,8 @@ def main() -> int:
                                             "relative_gain_vs_best_reference_95ci_pct")}, indent=2))
     if every or a.step == "battery":
         print(battery.evaluate(con).to_string(index=False))
+    if every or a.step == "zones":
+        print(zones.compare(con).to_string(index=False))
     return 0
 
 

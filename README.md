@@ -15,7 +15,7 @@ Switzerland and shows everything in a dashboard.
 - **Problem**: what will electricity cost tomorrow, hour by hour, and can the source data be trusted?
 - **Result**: 27.5% less forecast error than the usual reference on 2026 prices in Switzerland.
 - **Skills shown**: SQL pipeline (DuckDB), data quality checks that stop the run, time series forecasting (LightGBM),
-  Streamlit, Docker, 18 tests, automatic run every Monday with GitHub Actions.
+  Streamlit, Docker, 19 tests, automatic run every Monday with GitHub Actions.
 - **Weak point**: the final model was found after seeing the 2026 results, so its score is a little optimistic.
 
 ## Results
@@ -64,6 +64,24 @@ In France the second figure was 35.4 in 2023, 34.3 in 2024 and 42.3 in 2025. All
 This is gross income from one market only: no intraday, no balancing or ancillary services, no capacity market, no grid
 fees, no battery wear. The 2026 figures are scaled to a full year from the days available. Plans use hourly averages,
 even where the market now trades 15-minute products.
+
+## Zones move apart
+
+`python -m power_prices zones` counts how often two zones have the same price. Inside the European market coupling,
+prices are equal as long as the grid has room; a difference means that a limit was reached somewhere.
+
+| Germany-Luxembourg and Austria | 2023 | 2024 | 2025 | 2026 (to 15 December) |
+|---|---|---|---|---|
+| Hours with the same price | 31.0% | 15.5% | 11.0% | 8.3% |
+| Mean gap, EUR/MWh | 9.0 | 11.4 | 13.0 | 24.3 |
+| Mean gap, share of the price | 9.0% | 14.0% | 13.6% | 17.0% |
+
+Germany and France follow the same path (29.1% of equal hours in 2023, 8.7% in 2026). Switzerland, outside the
+coupling, almost never has the price of a neighbour.
+
+Two limits. Since October 2025 these zones trade 15-minute products, and an hourly average is equal only when the four
+quarters are, so the last two columns of the first row are pushed down. The drop from 2023 to 2024 does not have this
+problem. And prices alone do not say which line or which limit is the cause: this needs grid data.
 
 ## Data problems found in the source
 
@@ -114,7 +132,7 @@ docker run --rm -v power-data:/app/data power-prices python -m power_prices all
 docker run -p 8501:8501 -v power-data:/app/data power-prices
 ```
 
-GitHub Actions runs the linter and 18 tests, builds the Docker image and checks that the container answers. Another
+GitHub Actions runs the linter and 19 tests, builds the Docker image and checks that the container answers. Another
 workflow runs the whole pipeline on fresh data every Monday.
 
 ## Limits
