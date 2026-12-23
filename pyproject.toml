@@ -7,7 +7,8 @@ dependencies = ["duckdb>=1.4", "pandas>=2.3", "requests>=2.32", "lightgbm>=4.6",
                 "streamlit>=1.50", "plotly>=6.0"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.12"]
+cloud = ["boto3>=1.40", "azure-storage-blob>=12.26"]
+dev = ["pytest>=8", "ruff>=0.12", "moto[s3]>=5.1", "boto3>=1.40", "azure-storage-blob>=12.26"]
 
 [build-system]
 requires = ["setuptools>=75"]

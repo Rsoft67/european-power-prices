@@ -1,18 +1,21 @@
-"""Command line: python -m power_prices [extract|build|check|forecast|battery|zones|all]"""
+"""Command line: python -m power_prices [extract|build|check|forecast|battery|zones|publish|all]"""
 
 import argparse
 import json
 import sys
 
-from . import battery, extract, forecast, load, quality, zones
+from . import battery, cloud, extract, forecast, load, quality, zones
 from .config import DATA
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(prog="power_prices")
-    ap.add_argument("step", choices=["extract", "build", "check", "forecast", "battery", "zones", "all"])
+    ap.add_argument("step", choices=["extract", "build", "check", "forecast", "battery", "zones", "publish", "all"])
     ap.add_argument("--zone", default="CH")
+    ap.add_argument("--to", help="publish: s3://bucket/prefix or az://container/prefix")
     a = ap.parse_args()
+    if a.step == "publish" and not a.to:
+        ap.error("publish needs --to")
     every = a.step == "all"
     if every or a.step == "extract":
         print("downloaded:", ", ".join(extract.run()) or "nothing new")
@@ -43,6 +46,13 @@ def main() -> int:
         print(battery.evaluate(con).to_string(index=False))
     if every or a.step == "zones":
         print(zones.compare(con).to_string(index=False))
+    if a.step == "publish":
+        if any(c.blocking and not c.ok for c in quality.run(con)):
+            print("Blocking quality error: nothing is published")
+            return 1
+        store = cloud.open_store(a.to)
+        print(json.dumps(cloud.publish(con, store)))
+        print(f"read back and verified: {len(cloud.read(store))} hours")
     return 0
 
 

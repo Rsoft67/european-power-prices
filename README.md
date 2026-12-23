@@ -15,7 +15,8 @@ Switzerland and shows everything in a dashboard.
 - **Problem**: what will electricity cost tomorrow, hour by hour, and can the source data be trusted?
 - **Result**: 27.5% less forecast error than the usual reference on 2026 prices in Switzerland.
 - **Skills shown**: SQL pipeline (DuckDB), data quality checks that stop the run, time series forecasting (LightGBM),
-  Streamlit, Docker, 19 tests, automatic run every Monday with GitHub Actions.
+  Streamlit, Docker, publishing to Amazon S3 or Azure Blob Storage, 30 tests, automatic run every Monday with GitHub
+  Actions.
 - **Weak point**: the final model was found after seeing the 2026 results, so its score is a little optimistic.
 
 ## Results
@@ -115,6 +116,22 @@ energy-charts API ─► raw JSON (one file per zone and year)
 only uses prices up to the end of D-1. A test changes every price from day D onwards and verifies that the inputs do
 not move. The model is retrained each month on earlier days only.
 
+## Publish to S3 or Azure
+
+```bash
+pip install -e ".[cloud]"
+python -m power_prices publish --to s3://my-bucket/prices     # usual AWS credentials
+python -m power_prices publish --to az://my-container/prices  # AZURE_STORAGE_CONNECTION_STRING
+```
+
+The hourly table becomes one Parquet file per zone and year (25 files), plus a manifest with the fingerprint of each
+file. A second run sends only the files that changed. After each run everything is read back and checked against the
+manifest. Data that fails a blocking quality check is not published.
+
+The same tests run on both services: S3 simulated by [moto](https://github.com/getmoto/moto), Azure with
+[Azurite](https://github.com/Azure/Azurite), Microsoft's emulator. The 173,376 hours were published and read back this
+way on both. It has not been run on a paid AWS or Azure account.
+
 ## Run it
 
 ```bash
@@ -132,7 +149,7 @@ docker run --rm -v power-data:/app/data power-prices python -m power_prices all
 docker run -p 8501:8501 -v power-data:/app/data power-prices
 ```
 
-GitHub Actions runs the linter and 19 tests, builds the Docker image and checks that the container answers. Another
+GitHub Actions runs the linter and 30 tests, builds the Docker image and checks that the container answers. Another
 workflow runs the whole pipeline on fresh data every Monday.
 
 ## Limits
