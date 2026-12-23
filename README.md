@@ -15,7 +15,7 @@ Switzerland and shows everything in a dashboard.
 - **Problem**: what will electricity cost tomorrow, hour by hour, and can the source data be trusted?
 - **Result**: 27.5% less forecast error than the usual reference on 2026 prices in Switzerland.
 - **Skills shown**: SQL pipeline (DuckDB), data quality checks that stop the run, time series forecasting (LightGBM),
-  Streamlit, Docker, 14 tests, automatic run every Monday with GitHub Actions.
+  Streamlit, Docker, 18 tests, automatic run every Monday with GitHub Actions.
 - **Weak point**: the final model was found after seeing the 2026 results, so its score is a little optimistic.
 
 ## Results
@@ -43,6 +43,27 @@ the model said 213.
 The second model predicts the distance to the average of the last seven days instead of the price itself. October
 falls to 14.4. This idea came **after** looking at the 2026 results, so its 2026 score is a little optimistic. It is
 also better on 2025, which was not used to design it (9.95 against 10.24), but only new months can confirm it.
+
+## What a battery would have earned
+
+`python -m power_prices battery` computes the income of a 1 MW battery on the day-ahead auction, one cycle per day at
+most, 88% efficiency (assumption). The best plan of each day comes from dynamic programming, and a test compares it with
+every possible plan on small cases. 2-hour battery, January to 15 December 2026, in EUR per kW and per year:
+
+| Zone | Perfect knowledge of prices | Plan made with past prices only | Share captured |
+|---|---|---|---|
+| Germany-Luxembourg | 90.1 | 79.9 | 88.6% |
+| Austria | 83.7 | 70.8 | 84.6% |
+| **France** | **79.1** | **69.5** | **87.8%** |
+| Switzerland | 59.3 | 52.1 | 87.8% |
+| Northern Italy | 46.0 | 35.5 | 77.2% |
+
+In France the second figure was 35.4 in 2023, 34.3 in 2024 and 42.3 in 2025. All zones, years and durations (1, 2 and
+4 hours): [`reports/battery.json`](reports/battery.json).
+
+This is gross income from one market only: no intraday, no balancing or ancillary services, no capacity market, no grid
+fees, no battery wear. The 2026 figures are scaled to a full year from the days available. Plans use hourly averages,
+even where the market now trades 15-minute products.
 
 ## Data problems found in the source
 
@@ -93,7 +114,7 @@ docker run --rm -v power-data:/app/data power-prices python -m power_prices all
 docker run -p 8501:8501 -v power-data:/app/data power-prices
 ```
 
-GitHub Actions runs the linter and 14 tests, builds the Docker image and checks that the container answers. Another
+GitHub Actions runs the linter and 18 tests, builds the Docker image and checks that the container answers. Another
 workflow runs the whole pipeline on fresh data every Monday.
 
 ## Limits

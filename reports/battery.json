@@ -1,0 +1,605 @@
+{
+ "efficiency": 0.88,
+ "results": [
+  {
+   "zone": "AT",
+   "hours": 1,
+   "year": 2023,
+   "days": 362,
+   "perfect_eur_kw_year": 25.3,
+   "past_eur_kw_year": 20.4,
+   "days_with_loss_pct": 0.8,
+   "captured_pct": 80.6
+  },
+  {
+   "zone": "AT",
+   "hours": 1,
+   "year": 2024,
+   "days": 366,
+   "perfect_eur_kw_year": 30.6,
+   "past_eur_kw_year": 23.0,
+   "days_with_loss_pct": 0.8,
+   "captured_pct": 75.1
+  },
+  {
+   "zone": "AT",
+   "hours": 1,
+   "year": 2025,
+   "days": 365,
+   "perfect_eur_kw_year": 35.9,
+   "past_eur_kw_year": 30.4,
+   "days_with_loss_pct": 0.8,
+   "captured_pct": 84.8
+  },
+  {
+   "zone": "AT",
+   "hours": 1,
+   "year": 2026,
+   "days": 349,
+   "perfect_eur_kw_year": 44.1,
+   "past_eur_kw_year": 36.4,
+   "days_with_loss_pct": 3.7,
+   "captured_pct": 82.6
+  },
+  {
+   "zone": "AT",
+   "hours": 2,
+   "year": 2023,
+   "days": 362,
+   "perfect_eur_kw_year": 46.5,
+   "past_eur_kw_year": 37.8,
+   "days_with_loss_pct": 0.8,
+   "captured_pct": 81.3
+  },
+  {
+   "zone": "AT",
+   "hours": 2,
+   "year": 2024,
+   "days": 366,
+   "perfect_eur_kw_year": 56.9,
+   "past_eur_kw_year": 44.5,
+   "days_with_loss_pct": 1.1,
+   "captured_pct": 78.2
+  },
+  {
+   "zone": "AT",
+   "hours": 2,
+   "year": 2025,
+   "days": 365,
+   "perfect_eur_kw_year": 66.4,
+   "past_eur_kw_year": 57.9,
+   "days_with_loss_pct": 0.8,
+   "captured_pct": 87.1
+  },
+  {
+   "zone": "AT",
+   "hours": 2,
+   "year": 2026,
+   "days": 349,
+   "perfect_eur_kw_year": 83.7,
+   "past_eur_kw_year": 70.8,
+   "days_with_loss_pct": 3.4,
+   "captured_pct": 84.6
+  },
+  {
+   "zone": "AT",
+   "hours": 4,
+   "year": 2023,
+   "days": 362,
+   "perfect_eur_kw_year": 79.1,
+   "past_eur_kw_year": 66.5,
+   "days_with_loss_pct": 0.8,
+   "captured_pct": 84.0
+  },
+  {
+   "zone": "AT",
+   "hours": 4,
+   "year": 2024,
+   "days": 366,
+   "perfect_eur_kw_year": 95.1,
+   "past_eur_kw_year": 75.4,
+   "days_with_loss_pct": 1.4,
+   "captured_pct": 79.3
+  },
+  {
+   "zone": "AT",
+   "hours": 4,
+   "year": 2025,
+   "days": 365,
+   "perfect_eur_kw_year": 112.4,
+   "past_eur_kw_year": 100.2,
+   "days_with_loss_pct": 0.3,
+   "captured_pct": 89.1
+  },
+  {
+   "zone": "AT",
+   "hours": 4,
+   "year": 2026,
+   "days": 349,
+   "perfect_eur_kw_year": 146.5,
+   "past_eur_kw_year": 129.1,
+   "days_with_loss_pct": 2.9,
+   "captured_pct": 88.1
+  },
+  {
+   "zone": "CH",
+   "hours": 1,
+   "year": 2023,
+   "days": 362,
+   "perfect_eur_kw_year": 16.4,
+   "past_eur_kw_year": 13.9,
+   "days_with_loss_pct": 2.8,
+   "captured_pct": 84.4
+  },
+  {
+   "zone": "CH",
+   "hours": 1,
+   "year": 2024,
+   "days": 366,
+   "perfect_eur_kw_year": 17.4,
+   "past_eur_kw_year": 13.8,
+   "days_with_loss_pct": 7.4,
+   "captured_pct": 79.4
+  },
+  {
+   "zone": "CH",
+   "hours": 1,
+   "year": 2025,
+   "days": 365,
+   "perfect_eur_kw_year": 22.6,
+   "past_eur_kw_year": 20.1,
+   "days_with_loss_pct": 1.4,
+   "captured_pct": 88.8
+  },
+  {
+   "zone": "CH",
+   "hours": 1,
+   "year": 2026,
+   "days": 349,
+   "perfect_eur_kw_year": 31.2,
+   "past_eur_kw_year": 26.7,
+   "days_with_loss_pct": 3.4,
+   "captured_pct": 85.4
+  },
+  {
+   "zone": "CH",
+   "hours": 2,
+   "year": 2023,
+   "days": 362,
+   "perfect_eur_kw_year": 30.9,
+   "past_eur_kw_year": 26.4,
+   "days_with_loss_pct": 1.9,
+   "captured_pct": 85.5
+  },
+  {
+   "zone": "CH",
+   "hours": 2,
+   "year": 2024,
+   "days": 366,
+   "perfect_eur_kw_year": 32.6,
+   "past_eur_kw_year": 26.6,
+   "days_with_loss_pct": 7.4,
+   "captured_pct": 81.8
+  },
+  {
+   "zone": "CH",
+   "hours": 2,
+   "year": 2025,
+   "days": 365,
+   "perfect_eur_kw_year": 43.0,
+   "past_eur_kw_year": 38.8,
+   "days_with_loss_pct": 1.1,
+   "captured_pct": 90.2
+  },
+  {
+   "zone": "CH",
+   "hours": 2,
+   "year": 2026,
+   "days": 349,
+   "perfect_eur_kw_year": 59.3,
+   "past_eur_kw_year": 52.1,
+   "days_with_loss_pct": 1.7,
+   "captured_pct": 87.8
+  },
+  {
+   "zone": "CH",
+   "hours": 4,
+   "year": 2023,
+   "days": 362,
+   "perfect_eur_kw_year": 53.1,
+   "past_eur_kw_year": 45.8,
+   "days_with_loss_pct": 3.0,
+   "captured_pct": 86.3
+  },
+  {
+   "zone": "CH",
+   "hours": 4,
+   "year": 2024,
+   "days": 366,
+   "perfect_eur_kw_year": 56.0,
+   "past_eur_kw_year": 47.0,
+   "days_with_loss_pct": 8.5,
+   "captured_pct": 83.9
+  },
+  {
+   "zone": "CH",
+   "hours": 4,
+   "year": 2025,
+   "days": 365,
+   "perfect_eur_kw_year": 75.1,
+   "past_eur_kw_year": 67.9,
+   "days_with_loss_pct": 1.4,
+   "captured_pct": 90.4
+  },
+  {
+   "zone": "CH",
+   "hours": 4,
+   "year": 2026,
+   "days": 349,
+   "perfect_eur_kw_year": 104.2,
+   "past_eur_kw_year": 94.6,
+   "days_with_loss_pct": 2.6,
+   "captured_pct": 90.8
+  },
+  {
+   "zone": "DE-LU",
+   "hours": 1,
+   "year": 2023,
+   "days": 362,
+   "perfect_eur_kw_year": 28.0,
+   "past_eur_kw_year": 22.6,
+   "days_with_loss_pct": 1.9,
+   "captured_pct": 81.0
+  },
+  {
+   "zone": "DE-LU",
+   "hours": 1,
+   "year": 2024,
+   "days": 366,
+   "perfect_eur_kw_year": 33.2,
+   "past_eur_kw_year": 28.1,
+   "days_with_loss_pct": 3.3,
+   "captured_pct": 84.6
+  },
+  {
+   "zone": "DE-LU",
+   "hours": 1,
+   "year": 2025,
+   "days": 365,
+   "perfect_eur_kw_year": 37.6,
+   "past_eur_kw_year": 32.5,
+   "days_with_loss_pct": 1.6,
+   "captured_pct": 86.7
+  },
+  {
+   "zone": "DE-LU",
+   "hours": 1,
+   "year": 2026,
+   "days": 349,
+   "perfect_eur_kw_year": 47.3,
+   "past_eur_kw_year": 41.5,
+   "days_with_loss_pct": 1.1,
+   "captured_pct": 87.7
+  },
+  {
+   "zone": "DE-LU",
+   "hours": 2,
+   "year": 2023,
+   "days": 362,
+   "perfect_eur_kw_year": 52.2,
+   "past_eur_kw_year": 42.3,
+   "days_with_loss_pct": 2.2,
+   "captured_pct": 81.0
+  },
+  {
+   "zone": "DE-LU",
+   "hours": 2,
+   "year": 2024,
+   "days": 366,
+   "perfect_eur_kw_year": 61.7,
+   "past_eur_kw_year": 52.8,
+   "days_with_loss_pct": 3.0,
+   "captured_pct": 85.6
+  },
+  {
+   "zone": "DE-LU",
+   "hours": 2,
+   "year": 2025,
+   "days": 365,
+   "perfect_eur_kw_year": 69.9,
+   "past_eur_kw_year": 61.0,
+   "days_with_loss_pct": 1.9,
+   "captured_pct": 87.2
+  },
+  {
+   "zone": "DE-LU",
+   "hours": 2,
+   "year": 2026,
+   "days": 349,
+   "perfect_eur_kw_year": 90.1,
+   "past_eur_kw_year": 79.9,
+   "days_with_loss_pct": 0.9,
+   "captured_pct": 88.6
+  },
+  {
+   "zone": "DE-LU",
+   "hours": 4,
+   "year": 2023,
+   "days": 362,
+   "perfect_eur_kw_year": 89.2,
+   "past_eur_kw_year": 72.9,
+   "days_with_loss_pct": 3.0,
+   "captured_pct": 81.8
+  },
+  {
+   "zone": "DE-LU",
+   "hours": 4,
+   "year": 2024,
+   "days": 366,
+   "perfect_eur_kw_year": 102.9,
+   "past_eur_kw_year": 89.3,
+   "days_with_loss_pct": 2.7,
+   "captured_pct": 86.8
+  },
+  {
+   "zone": "DE-LU",
+   "hours": 4,
+   "year": 2025,
+   "days": 365,
+   "perfect_eur_kw_year": 118.5,
+   "past_eur_kw_year": 104.5,
+   "days_with_loss_pct": 1.6,
+   "captured_pct": 88.2
+  },
+  {
+   "zone": "DE-LU",
+   "hours": 4,
+   "year": 2026,
+   "days": 349,
+   "perfect_eur_kw_year": 157.1,
+   "past_eur_kw_year": 141.9,
+   "days_with_loss_pct": 0.9,
+   "captured_pct": 90.3
+  },
+  {
+   "zone": "FR",
+   "hours": 1,
+   "year": 2023,
+   "days": 362,
+   "perfect_eur_kw_year": 23.7,
+   "past_eur_kw_year": 18.5,
+   "days_with_loss_pct": 1.4,
+   "captured_pct": 77.9
+  },
+  {
+   "zone": "FR",
+   "hours": 1,
+   "year": 2024,
+   "days": 366,
+   "perfect_eur_kw_year": 22.8,
+   "past_eur_kw_year": 17.7,
+   "days_with_loss_pct": 1.9,
+   "captured_pct": 77.7
+  },
+  {
+   "zone": "FR",
+   "hours": 1,
+   "year": 2025,
+   "days": 365,
+   "perfect_eur_kw_year": 27.1,
+   "past_eur_kw_year": 22.3,
+   "days_with_loss_pct": 1.1,
+   "captured_pct": 82.3
+  },
+  {
+   "zone": "FR",
+   "hours": 1,
+   "year": 2026,
+   "days": 347,
+   "perfect_eur_kw_year": 41.8,
+   "past_eur_kw_year": 36.4,
+   "days_with_loss_pct": 1.7,
+   "captured_pct": 87.1
+  },
+  {
+   "zone": "FR",
+   "hours": 2,
+   "year": 2023,
+   "days": 362,
+   "perfect_eur_kw_year": 44.3,
+   "past_eur_kw_year": 35.4,
+   "days_with_loss_pct": 0.6,
+   "captured_pct": 80.0
+  },
+  {
+   "zone": "FR",
+   "hours": 2,
+   "year": 2024,
+   "days": 366,
+   "perfect_eur_kw_year": 42.5,
+   "past_eur_kw_year": 34.3,
+   "days_with_loss_pct": 1.6,
+   "captured_pct": 80.6
+  },
+  {
+   "zone": "FR",
+   "hours": 2,
+   "year": 2025,
+   "days": 365,
+   "perfect_eur_kw_year": 50.5,
+   "past_eur_kw_year": 42.3,
+   "days_with_loss_pct": 0.8,
+   "captured_pct": 83.6
+  },
+  {
+   "zone": "FR",
+   "hours": 2,
+   "year": 2026,
+   "days": 347,
+   "perfect_eur_kw_year": 79.1,
+   "past_eur_kw_year": 69.5,
+   "days_with_loss_pct": 0.6,
+   "captured_pct": 87.8
+  },
+  {
+   "zone": "FR",
+   "hours": 4,
+   "year": 2023,
+   "days": 362,
+   "perfect_eur_kw_year": 76.3,
+   "past_eur_kw_year": 62.1,
+   "days_with_loss_pct": 1.1,
+   "captured_pct": 81.3
+  },
+  {
+   "zone": "FR",
+   "hours": 4,
+   "year": 2024,
+   "days": 366,
+   "perfect_eur_kw_year": 73.5,
+   "past_eur_kw_year": 60.6,
+   "days_with_loss_pct": 1.1,
+   "captured_pct": 82.4
+  },
+  {
+   "zone": "FR",
+   "hours": 4,
+   "year": 2025,
+   "days": 365,
+   "perfect_eur_kw_year": 87.0,
+   "past_eur_kw_year": 74.6,
+   "days_with_loss_pct": 0.8,
+   "captured_pct": 85.7
+  },
+  {
+   "zone": "FR",
+   "hours": 4,
+   "year": 2026,
+   "days": 347,
+   "perfect_eur_kw_year": 140.4,
+   "past_eur_kw_year": 125.0,
+   "days_with_loss_pct": 0.9,
+   "captured_pct": 89.1
+  },
+  {
+   "zone": "IT-North",
+   "hours": 1,
+   "year": 2023,
+   "days": 362,
+   "perfect_eur_kw_year": 20.8,
+   "past_eur_kw_year": 16.5,
+   "days_with_loss_pct": 2.5,
+   "captured_pct": 79.5
+  },
+  {
+   "zone": "IT-North",
+   "hours": 1,
+   "year": 2024,
+   "days": 366,
+   "perfect_eur_kw_year": 17.4,
+   "past_eur_kw_year": 14.2,
+   "days_with_loss_pct": 0.3,
+   "captured_pct": 81.3
+  },
+  {
+   "zone": "IT-North",
+   "hours": 1,
+   "year": 2025,
+   "days": 365,
+   "perfect_eur_kw_year": 18.0,
+   "past_eur_kw_year": 14.5,
+   "days_with_loss_pct": 2.2,
+   "captured_pct": 80.5
+  },
+  {
+   "zone": "IT-North",
+   "hours": 1,
+   "year": 2026,
+   "days": 349,
+   "perfect_eur_kw_year": 24.7,
+   "past_eur_kw_year": 18.4,
+   "days_with_loss_pct": 4.3,
+   "captured_pct": 74.4
+  },
+  {
+   "zone": "IT-North",
+   "hours": 2,
+   "year": 2023,
+   "days": 362,
+   "perfect_eur_kw_year": 38.2,
+   "past_eur_kw_year": 31.4,
+   "days_with_loss_pct": 2.5,
+   "captured_pct": 82.3
+  },
+  {
+   "zone": "IT-North",
+   "hours": 2,
+   "year": 2024,
+   "days": 366,
+   "perfect_eur_kw_year": 32.5,
+   "past_eur_kw_year": 26.8,
+   "days_with_loss_pct": 1.1,
+   "captured_pct": 82.4
+  },
+  {
+   "zone": "IT-North",
+   "hours": 2,
+   "year": 2025,
+   "days": 365,
+   "perfect_eur_kw_year": 33.4,
+   "past_eur_kw_year": 27.6,
+   "days_with_loss_pct": 1.1,
+   "captured_pct": 82.6
+  },
+  {
+   "zone": "IT-North",
+   "hours": 2,
+   "year": 2026,
+   "days": 349,
+   "perfect_eur_kw_year": 46.0,
+   "past_eur_kw_year": 35.5,
+   "days_with_loss_pct": 3.4,
+   "captured_pct": 77.2
+  },
+  {
+   "zone": "IT-North",
+   "hours": 4,
+   "year": 2023,
+   "days": 362,
+   "perfect_eur_kw_year": 62.8,
+   "past_eur_kw_year": 52.3,
+   "days_with_loss_pct": 3.0,
+   "captured_pct": 83.3
+  },
+  {
+   "zone": "IT-North",
+   "hours": 4,
+   "year": 2024,
+   "days": 366,
+   "perfect_eur_kw_year": 54.2,
+   "past_eur_kw_year": 45.3,
+   "days_with_loss_pct": 0.8,
+   "captured_pct": 83.6
+  },
+  {
+   "zone": "IT-North",
+   "hours": 4,
+   "year": 2025,
+   "days": 365,
+   "perfect_eur_kw_year": 56.6,
+   "past_eur_kw_year": 48.1,
+   "days_with_loss_pct": 0.8,
+   "captured_pct": 84.9
+  },
+  {
+   "zone": "IT-North",
+   "hours": 4,
+   "year": 2026,
+   "days": 349,
+   "perfect_eur_kw_year": 78.8,
+   "past_eur_kw_year": 62.9,
+   "days_with_loss_pct": 3.7,
+   "captured_pct": 79.8
+  }
+ ]
+}
